@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Orbit AI</string>
+    <string name="notification_listener_label">Orbit AI Dynamic Island</string>
+    <string name="tagline_subtitle">Asisten tugas harian AI dengan Dynamic Island interaktif</string>
+    <string name="sign_in_with_google">Masuk dengan Google</string>
+    <string name="sign_out">Keluar Akun</string>
+    <string name="nav_tasks">Tugas</string>
+    <string name="nav_assistant">Asisten AI</string>
+    <string name="nav_hub">Island &amp; Musik</string>
+    <string name="add_task">Tambah Tugas</string>
+    <string name="ai_plan_cta">Buat Jadwal AI</string>
+    <string name="empty_tasks_title">Belum ada tugas hari ini</string>
+    <string name="empty_tasks_tip">Tambahkan tugas manual atau minta Orbit AI menyusun jadwal harian Anda.</string>
+    <string name="cd_assistant_orb">Ikon inti asisten Orbit AI</string>
+    <string name="cd_empty_tasks">Ilustrasi daftar tugas kosong</string>
+    <string name="cd_album_art">Sampul musik fokus</string>
+    <string name="cd_island_toggle">Perluas atau ciutkan Dynamic Island</string>
+</resources>

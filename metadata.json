@@ -1,0 +1,6 @@
+{
+  "name": "Orbit AI",
+  "description": "Asisten tugas harian berbasis AI dengan Dynamic Island interaktif untuk kontrol musik, notifikasi, timer fokus, dan pengingat cerdas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

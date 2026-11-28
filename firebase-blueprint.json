@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "A user's daily task or scheduled focus item managed with the AI assistant.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the task owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short task title (1 to 140 characters)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or AI breakdown details (up to 500 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["WORK", "PERSONAL", "HEALTH", "STUDY", "ERRAND"],
+          "description": "Task category."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW"],
+          "description": "Task priority level."
+        },
+        "dueTimeLabel": {
+          "type": "string",
+          "description": "Time label such as 09:00 or Sore."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Estimated focus duration in minutes (5 to 480)."
+        },
+        "focusMinutesLogged": {
+          "type": "integer",
+          "description": "Total completed focus minutes logged on this task."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed."
+        },
+        "aiSuggested": {
+          "type": "boolean",
+          "description": "Whether the task was generated or scheduled by Gemini AI."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "notes",
+        "category",
+        "priority",
+        "dueTimeLabel",
+        "durationMinutes",
+        "focusMinutesLogged",
+        "completed",
+        "aiSuggested",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IslandAlert": {
+      "title": "IslandAlert",
+      "description": "Notification or smart alert surfaced inside the Dynamic Island.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the alert owner."
+        },
+        "sourceApp": {
+          "type": "string",
+          "description": "Originating source name (e.g., Orbit AI, Pengingat, Kalender)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Alert headline (1 to 120 characters)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Alert body or AI-summarized context (up to 400 characters)."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["REMINDER", "MUSIC", "MESSAGE", "AI_BRIEF", "TIMER"],
+          "description": "Visual category in the Dynamic Island."
+        },
+        "dismissed": {
+          "type": "boolean",
+          "description": "Whether the alert has been dismissed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "sourceApp",
+        "title",
+        "summary",
+        "kind",
+        "dismissed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssistantMessage": {
+      "title": "AssistantMessage",
+      "description": "Persisted conversational turn with the Gemini daily task assistant.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ASSISTANT"],
+          "description": "Message speaker role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content (1 to 4000 characters)."
+        },
+        "suggestedCount": {
+          "type": "integer",
+          "description": "Number of tasks extracted or proposed in this turn."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "content",
+        "suggestedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "User's private daily tasks."
+    },
+    "/users/{userId}/island_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/IslandAlert" },
+      "description": "User's Dynamic Island notification and reminder items."
+    },
+    "/users/{userId}/assistant_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AssistantMessage" },
+      "description": "User's AI assistant chat history."
+    }
+  }
+}
